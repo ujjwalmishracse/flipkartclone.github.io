@@ -867,6 +867,27 @@
         </div>
     </aside>
 
+    <div class="modal-backdrop" id="quickViewBackdrop" hidden></div>
+    <div class="quick-view-modal" id="quickViewModal" role="dialog" aria-modal="true" aria-labelledby="quickViewTitle" hidden>
+        <button type="button" class="icon-close-btn modal-close-btn" id="quickViewCloseBtn" aria-label="Close product preview">&times;</button>
+        <div class="quick-view-content">
+            <div class="quick-view-image-wrap">
+                <img id="quickViewImage" src="" alt="">
+            </div>
+            <div class="quick-view-details">
+                <span class="quick-view-category" id="quickViewCategory"></span>
+                <h2 id="quickViewTitle"></h2>
+                <p class="quick-view-price" id="quickViewPrice"></p>
+                <p class="quick-view-rating" id="quickViewRating"></p>
+                <p class="quick-view-note">Flipkart Assured quality check • Free delivery on orders ₹499+</p>
+                <div class="quick-view-actions">
+                    <button type="button" class="btn-primary" id="quickViewAddBtn">Add to Cart</button>
+                    <button type="button" class="btn-secondary" id="quickViewDoneBtn">Close</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
     <div class="toast-container" id="toastContainer" aria-live="polite" aria-atomic="true"></div>
 </body>
 </html>
