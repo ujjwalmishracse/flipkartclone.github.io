@@ -30,6 +30,8 @@ function initApp() {
     setupDotsMenu();
     setupMenuActions();
     setupScrollHeader();
+    loadCart();
+    renderCart();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -349,4 +351,54 @@ function showToast(message) {
         toast.classList.remove('is-visible');
         setTimeout(() => toast.remove(), 220);
     }, 2600);
+}
+
+const CART_STORAGE_KEY = 'flipkart_clone_cart_v1';
+
+function loadCart() {
+    try {
+        const raw = localStorage.getItem(CART_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        state.cart = Array.isArray(parsed) ? parsed : [];
+    } catch {
+        state.cart = [];
+    }
+}
+
+function saveCart() {
+    try {
+        localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(state.cart));
+    } catch {
+        // Ignore storage quota or private browsing errors
+    }
+}
+
+function addToCart(product) {
+    const existing = state.cart.find((item) => item.id === product.id);
+    if (existing) {
+        existing.qty += 1;
+    } else {
+        state.cart.push({ ...product, qty: 1 });
+    }
+    saveCart();
+    renderCart();
+    showToast(`Added "${product.name}" to cart`);
+}
+
+function updateCartQty(id, delta) {
+    const item = state.cart.find((entry) => entry.id === id);
+    if (!item) return;
+    item.qty += delta;
+    if (item.qty <= 0) {
+        state.cart = state.cart.filter((entry) => entry.id !== id);
+    }
+    saveCart();
+    renderCart();
+}
+
+function removeFromCart(id) {
+    state.cart = state.cart.filter((entry) => entry.id !== id);
+    saveCart();
+    renderCart();
+    showToast('Removed item from cart');
 }
