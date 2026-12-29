@@ -33,6 +33,7 @@ function initApp() {
     loadCart();
     renderCart();
     setupAddToCartButtons();
+    setupCartDrawer();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -525,4 +526,36 @@ function updateCartSummary() {
     if (subtotalEl) {
         subtotalEl.textContent = formatCurrency(subtotal + deliveryFee);
     }
+}
+
+function openCartDrawer() {
+    const drawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('cartBackdrop');
+    if (drawer) drawer.hidden = false;
+    if (backdrop) backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closeCartDrawer() {
+    const drawer = document.getElementById('cartDrawer');
+    const backdrop = document.getElementById('cartBackdrop');
+    if (drawer) drawer.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+    document.body.style.overflow = '';
+}
+
+function setupCartDrawer() {
+    const toggleBtn = document.getElementById('cartToggleBtn');
+    const closeBtn = document.getElementById('cartCloseBtn');
+    const backdrop = document.getElementById('cartBackdrop');
+    const continueBtn = document.getElementById('continueShoppingBtn');
+
+    if (toggleBtn) toggleBtn.addEventListener('click', openCartDrawer);
+    if (closeBtn) closeBtn.addEventListener('click', closeCartDrawer);
+    if (backdrop) backdrop.addEventListener('click', closeCartDrawer);
+    if (continueBtn) continueBtn.addEventListener('click', closeCartDrawer);
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeCartDrawer();
+    });
 }
