@@ -32,6 +32,7 @@ function initApp() {
     setupScrollHeader();
     loadCart();
     renderCart();
+    setupAddToCartButtons();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -401,4 +402,26 @@ function removeFromCart(id) {
     saveCart();
     renderCart();
     showToast('Removed item from cart');
+}
+
+function extractProductFromCard(card) {
+    const img = card.querySelector('img');
+    const heading = card.querySelector('h3');
+    return {
+        id: card.dataset.id || (heading?.textContent || '').trim().toLowerCase().replace(/\s+/g, '-'),
+        name: card.dataset.name || (heading?.textContent || 'Product').trim(),
+        price: Number(card.dataset.price) || 0,
+        image: img ? img.getAttribute('src') : ''
+    };
+}
+
+function setupAddToCartButtons() {
+    document.querySelectorAll('.product-card .add-to-cart-btn').forEach((btn) => {
+        btn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const card = btn.closest('.product-card');
+            if (!card) return;
+            addToCart(extractProductFromCard(card));
+        });
+    });
 }
