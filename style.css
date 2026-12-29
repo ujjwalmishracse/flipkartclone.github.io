@@ -1452,3 +1452,40 @@ a{
         padding: 8px 12px;
     }
 }
+
+/* Small Phone Responsive Refinements */
+@media (max-width: 480px) {
+    .deals-section .product-card {
+        flex: 0 0 68%;
+        max-width: 68%;
+    }
+
+    .cart-drawer {
+        width: 100%;
+    }
+
+    .quick-view-modal {
+        padding: 18px 14px;
+    }
+
+    .quick-view-actions {
+        flex-direction: column;
+    }
+
+    .nav-logo img {
+        max-height: 28px;
+        width: auto;
+    }
+
+    .login-btn {
+        padding: 6px 10px;
+        font-size: 13px;
+    }
+
+    .back-to-top {
+        bottom: 16px;
+        right: 16px;
+        width: 38px;
+        height: 38px;
+    }
+}
