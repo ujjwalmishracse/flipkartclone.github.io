@@ -259,14 +259,18 @@ body {
 }
 
 .view-all {
-    color: #2874f0;
     text-decoration: none;
     font-weight: 600;
     font-size: 14px;
     padding: 8px 20px;
-    background-color: #2874f0;
+    background-color: var(--color-primary);
     color: #fff;
-    border-radius: 2px;
+    border-radius: var(--radius-sm);
+    transition: background-color 0.2s ease;
+}
+
+.view-all:hover {
+    background-color: var(--color-primary-dark);
 }
 
 .products-grid {
