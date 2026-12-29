@@ -288,12 +288,14 @@ body {
 }
 
 .products-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-    gap: 20px;
+    display: flex;
+    flex-direction: row;
+    gap: 16px;
     overflow-x: auto;
-    overflow: hidden;
-    padding: 0 20px;
+    overflow-y: hidden;
+    scroll-behavior: smooth;
+    scrollbar-width: thin;
+    padding: 4px 20px 14px;
 }
 .products-grid::-webkit-scrollbar{
     display: none;
@@ -573,12 +575,11 @@ body {
 /* horizontal */
 
 .deals-section .products-grid {
-    display: flex !important;
-    flex-direction: row !important;
+    display: flex;
+    flex-direction: row;
     gap: 16px;
     overflow-x: auto;
     overflow-y: hidden;
-    white-space: nowrap;
     padding-bottom: 12px;
 }
 
