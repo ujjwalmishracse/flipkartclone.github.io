@@ -36,6 +36,7 @@ function initApp() {
     setupCartDrawer();
     setupCartFooterActions();
     setupWishlistButtons();
+    setupQuickView();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -641,5 +642,70 @@ function setupWishlistButtons() {
         });
 
         card.appendChild(btn);
+    });
+}
+
+let currentQuickViewProduct = null;
+
+function openQuickView(card) {
+    const modal = document.getElementById('quickViewModal');
+    const backdrop = document.getElementById('quickViewBackdrop');
+    if (!modal || !backdrop) return;
+
+    const product = extractProductFromCard(card);
+    currentQuickViewProduct = product;
+    const section = card.closest('.deals-section');
+    const ratingText = card.querySelector('.rating')?.textContent || '4.3 ★ (Verified Deal)';
+    const priceLabel = card.querySelector('.current-price')?.textContent?.trim() || formatCurrency(product.price);
+
+    const imgEl = document.getElementById('quickViewImage');
+    const catEl = document.getElementById('quickViewCategory');
+    const titleEl = document.getElementById('quickViewTitle');
+    const priceEl = document.getElementById('quickViewPrice');
+    const ratingEl = document.getElementById('quickViewRating');
+
+    if (imgEl) {
+        imgEl.src = product.image;
+        imgEl.alt = product.name;
+    }
+    if (catEl) catEl.textContent = section?.dataset.category || 'deal';
+    if (titleEl) titleEl.textContent = product.name;
+    if (priceEl) priceEl.textContent = priceLabel;
+    if (ratingEl) ratingEl.textContent = ratingText;
+
+    modal.hidden = false;
+    backdrop.hidden = false;
+    document.body.style.overflow = 'hidden';
+}
+
+function closeQuickView() {
+    const modal = document.getElementById('quickViewModal');
+    const backdrop = document.getElementById('quickViewBackdrop');
+    if (modal) modal.hidden = true;
+    if (backdrop) backdrop.hidden = true;
+    document.body.style.overflow = '';
+    currentQuickViewProduct = null;
+}
+
+function setupQuickView() {
+    document.querySelectorAll('.product-card').forEach((card) => {
+        card.addEventListener('click', (event) => {
+            if (event.target.closest('button')) return;
+            openQuickView(card);
+        });
+    });
+
+    document.getElementById('quickViewCloseBtn')?.addEventListener('click', closeQuickView);
+    document.getElementById('quickViewDoneBtn')?.addEventListener('click', closeQuickView);
+    document.getElementById('quickViewBackdrop')?.addEventListener('click', closeQuickView);
+    document.getElementById('quickViewAddBtn')?.addEventListener('click', () => {
+        if (currentQuickViewProduct) {
+            addToCart(currentQuickViewProduct);
+            closeQuickView();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeQuickView();
     });
 }
