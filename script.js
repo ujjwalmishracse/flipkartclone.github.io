@@ -28,6 +28,8 @@ function initApp() {
     setupFilterChips();
     setupSortSelect();
     setupDotsMenu();
+    setupMenuActions();
+    setupScrollHeader();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -302,4 +304,33 @@ function setupDotsMenu() {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeMenu();
     });
+}
+
+function setupMenuActions() {
+    const messages = {
+        notifications: 'Notification preferences saved (demo mode).',
+        support: '24x7 Customer Care is available at helpcentre on Flipkart.',
+        advertise: 'Seller advertising options are available in the Seller Hub.',
+        download: 'Flipkart app demo: use this site on mobile for a responsive view.'
+    };
+    document.querySelectorAll('.dropdown-item[data-action]').forEach((item) => {
+        item.addEventListener('click', () => {
+            const msg = messages[item.dataset.action] || 'Option selected.';
+            if (typeof showToast === 'function') {
+                showToast(msg);
+            }
+            const menu = document.getElementById('dotsDropdown');
+            const btn = document.getElementById('dotsMenuBtn');
+            if (menu) menu.classList.remove('is-open');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+        });
+    });
+}
+
+function setupScrollHeader() {
+    const navbar = document.querySelector('.navbar');
+    if (!navbar) return;
+    window.addEventListener('scroll', () => {
+        navbar.classList.toggle('is-scrolled', window.scrollY > 8);
+    }, { passive: true });
 }
