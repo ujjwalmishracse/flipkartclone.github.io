@@ -425,3 +425,89 @@ function setupAddToCartButtons() {
         });
     });
 }
+
+function renderCart() {
+    const badge = document.getElementById('cartBadge');
+    const drawerCount = document.getElementById('cartDrawerCount');
+    const itemsEl = document.getElementById('cartItemsContainer');
+    const emptyEl = document.getElementById('cartEmptyState');
+    const footerEl = document.getElementById('cartFooter');
+
+    const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+    if (badge) badge.textContent = String(totalQty);
+    if (drawerCount) drawerCount.textContent = String(totalQty);
+
+    if (!itemsEl || !emptyEl || !footerEl) return;
+
+    itemsEl.innerHTML = '';
+    if (state.cart.length === 0) {
+        emptyEl.hidden = false;
+        footerEl.hidden = true;
+        return;
+    }
+
+    emptyEl.hidden = true;
+    footerEl.hidden = false;
+
+    state.cart.forEach((item) => {
+        const row = document.createElement('div');
+        row.className = 'cart-item';
+
+        const img = document.createElement('img');
+        img.src = item.image;
+        img.alt = item.name;
+
+        const info = document.createElement('div');
+        info.className = 'cart-item-info';
+
+        const title = document.createElement('div');
+        title.className = 'cart-item-title';
+        title.textContent = item.name;
+
+        const price = document.createElement('div');
+        price.className = 'cart-item-price';
+        price.textContent = formatCurrency(item.price * item.qty);
+
+        const controls = document.createElement('div');
+        controls.className = 'cart-item-controls';
+
+        const minusBtn = document.createElement('button');
+        minusBtn.type = 'button';
+        minusBtn.className = 'qty-btn';
+        minusBtn.setAttribute('aria-label', `Decrease quantity of ${item.name}`);
+        minusBtn.textContent = '−';
+        minusBtn.addEventListener('click', () => updateCartQty(item.id, -1));
+
+        const qtySpan = document.createElement('span');
+        qtySpan.className = 'cart-item-qty';
+        qtySpan.textContent = String(item.qty);
+
+        const plusBtn = document.createElement('button');
+        plusBtn.type = 'button';
+        plusBtn.className = 'qty-btn';
+        plusBtn.setAttribute('aria-label', `Increase quantity of ${item.name}`);
+        plusBtn.textContent = '+';
+        plusBtn.addEventListener('click', () => updateCartQty(item.id, 1));
+
+        const removeBtn = document.createElement('button');
+        removeBtn.type = 'button';
+        removeBtn.className = 'remove-item-btn';
+        removeBtn.textContent = 'Remove';
+        removeBtn.addEventListener('click', () => removeFromCart(item.id));
+
+        controls.appendChild(minusBtn);
+        controls.appendChild(qtySpan);
+        controls.appendChild(plusBtn);
+        controls.appendChild(removeBtn);
+
+        info.appendChild(title);
+        info.appendChild(price);
+        info.appendChild(controls);
+
+        row.appendChild(img);
+        row.appendChild(info);
+        itemsEl.appendChild(row);
+    });
+
+    updateCartSummary();
+}
