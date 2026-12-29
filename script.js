@@ -24,6 +24,7 @@ function initApp() {
     setupSearch();
     setupSearchControls();
     setupSearchSuggestions();
+    setupCategoryStrip();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -202,5 +203,39 @@ function setupSearchSuggestions() {
         if (!e.target.closest('.search-bar')) {
             box.hidden = true;
         }
+    });
+}
+
+function syncFilterUI() {
+    document.querySelectorAll('.filter-chip').forEach((chip) => {
+        chip.classList.toggle('is-active', chip.dataset.filter === state.activeCategory);
+    });
+    document.querySelectorAll('.category-item').forEach((item) => {
+        item.classList.toggle('is-active', item.dataset.category === state.activeCategory && state.activeCategory !== 'all');
+    });
+}
+
+function setCategoryFilter(category) {
+    state.activeCategory = category || 'all';
+    syncFilterUI();
+    applyFilters();
+}
+
+function setupCategoryStrip() {
+    document.querySelectorAll('.category-item[data-category]').forEach((item) => {
+        const activate = () => {
+            setCategoryFilter(item.dataset.category);
+            const toolbar = document.querySelector('.filter-toolbar');
+            if (toolbar) {
+                toolbar.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        };
+        item.addEventListener('click', activate);
+        item.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                activate();
+            }
+        });
     });
 }
