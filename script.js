@@ -37,6 +37,7 @@ function initApp() {
     setupCartFooterActions();
     setupWishlistButtons();
     setupQuickView();
+    setupCarousels();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -707,5 +708,49 @@ function setupQuickView() {
 
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeQuickView();
+    });
+}
+
+function setupCarousels() {
+    document.querySelectorAll('.deals-section .products-grid').forEach((grid) => {
+        if (grid.parentElement?.classList.contains('carousel-wrapper')) return;
+        const wrapper = document.createElement('div');
+        wrapper.className = 'carousel-wrapper';
+        grid.parentNode.insertBefore(wrapper, grid);
+        wrapper.appendChild(grid);
+
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'carousel-btn carousel-btn-prev';
+        prevBtn.setAttribute('aria-label', 'Scroll products left');
+        prevBtn.textContent = '‹';
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'carousel-btn carousel-btn-next';
+        nextBtn.setAttribute('aria-label', 'Scroll products right');
+        nextBtn.textContent = '›';
+
+        const updateButtons = () => {
+            const maxScroll = grid.scrollWidth - grid.clientWidth;
+            prevBtn.disabled = grid.scrollLeft <= 2;
+            nextBtn.disabled = grid.scrollLeft >= maxScroll - 2;
+            const showBtns = maxScroll > 8;
+            prevBtn.style.display = showBtns ? '' : 'none';
+            nextBtn.style.display = showBtns ? '' : 'none';
+        };
+
+        prevBtn.addEventListener('click', () => {
+            grid.scrollBy({ left: -Math.max(260, grid.clientWidth * 0.75), behavior: 'smooth' });
+        });
+        nextBtn.addEventListener('click', () => {
+            grid.scrollBy({ left: Math.max(260, grid.clientWidth * 0.75), behavior: 'smooth' });
+        });
+
+        grid.addEventListener('scroll', updateButtons, { passive: true });
+        window.addEventListener('resize', updateButtons);
+        wrapper.appendChild(prevBtn);
+        wrapper.appendChild(nextBtn);
+        requestAnimationFrame(updateButtons);
     });
 }
