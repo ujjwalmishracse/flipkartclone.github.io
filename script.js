@@ -115,6 +115,10 @@ function setupSearchControls() {
     if (clearBtn) {
         clearBtn.addEventListener('click', resetFilters);
     }
+    const resetEmptyBtn = document.getElementById('resetEmptySearchBtn');
+    if (resetEmptyBtn) {
+        resetEmptyBtn.addEventListener('click', resetFilters);
+    }
 
     if (searchInput) {
         searchInput.addEventListener('keydown', (event) => {

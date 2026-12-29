@@ -813,3 +813,29 @@ a{
     color: var(--color-text);
     cursor: pointer;
 }
+
+/* Empty Search State */
+.empty-search-state {
+    background-color: var(--color-surface);
+    margin: 20px auto;
+    padding: 40px 20px;
+    text-align: center;
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-sm);
+}
+
+.empty-search-state h2 {
+    font-size: 20px;
+    margin-bottom: 8px;
+}
+
+.empty-search-state p {
+    color: var(--color-muted);
+    margin-bottom: 18px;
+    font-size: 14px;
+}
+
+.empty-search-state .view-all {
+    border: none;
+    cursor: pointer;
+}
