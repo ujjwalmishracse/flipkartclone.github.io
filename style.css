@@ -643,18 +643,19 @@ img {
 }
 .brand-directory {
     width: 100%;
-    max-width: 1200px;
-    margin: 40px auto;
-    padding: 10px;
-    background: #fff;
-    border-top: 1px solid #e0e0e0;
+    max-width: var(--container-max);
+    margin: 24px auto;
+    padding: 12px;
+    background: var(--color-surface);
+    border-top: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
 }
 
 .brand-directory img {
-    width: 100%;        
-    height: auto;      
-    max-height: 1000px;  
-    object-fit: cover;
+    width: 100%;
+    height: auto;
+    object-fit: contain;
     display: block;
 }
 .last-border  {
