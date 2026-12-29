@@ -61,13 +61,21 @@ body {
 }
 
 
-.navbar {
-    background-color:white;   
-    padding: 12px 0;
+.site-header {
     position: sticky;
     top: 0;
     z-index: 1000;
-    box-shadow: 0 2px 4px rgba(227, 223, 223, 0.1);
+}
+
+.navbar {
+    background-color: var(--color-surface);
+    padding: 12px 0;
+    box-shadow: var(--shadow-sm);
+    transition: box-shadow 0.2s ease;
+}
+
+.navbar.is-scrolled {
+    box-shadow: var(--shadow-nav);
 }
 
 .nav-container {
@@ -98,28 +106,43 @@ body {
 }
 
 .search-bar {
+    position: relative;
     flex: 1;
-    max-width: 500px;
+    max-width: 540px;
     display: flex;
-    background-color:grey;
-    border-radius: 2px;
-    overflow: hidden;
+    background-color: var(--color-search-bg);
+    border: 1px solid #d5e2fa;
+    border-radius: var(--radius-md);
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.search-bar:focus-within {
+    border-color: var(--color-primary);
+    box-shadow: 0 0 0 2px rgba(40, 116, 240, 0.15);
 }
 
 .search-bar input {
     flex: 1;
-    padding: 10px 15px;
+    padding: 10px 14px;
     border: none;
     outline: none;
+    background: transparent;
     font-size: 14px;
+    color: var(--color-text);
 }
 
 .search-btn {
-    padding: 10px 20px;
-    background-color:#fff;
+    padding: 8px 16px;
+    background-color: transparent;
     border: none;
     cursor: pointer;
-    font-size: 18px;
+    font-size: 17px;
+    border-radius: 0 var(--radius-md) var(--radius-md) 0;
+    transition: background-color 0.2s ease;
+}
+
+.search-btn:hover {
+    background-color: rgba(40, 116, 240, 0.08);
 }
 
 .nav-links {
