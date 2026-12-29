@@ -511,3 +511,18 @@ function renderCart() {
 
     updateCartSummary();
 }
+
+function updateCartSummary() {
+    const subtotalEl = document.getElementById('cartSubtotal');
+    const deliveryEl = document.getElementById('cartDeliveryText');
+    const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+    const deliveryFee = subtotal >= 499 || subtotal === 0 ? 0 : 40;
+
+    if (deliveryEl) {
+        deliveryEl.textContent = deliveryFee === 0 ? 'FREE' : formatCurrency(deliveryFee);
+        deliveryEl.style.color = deliveryFee === 0 ? 'var(--color-success)' : 'var(--color-text)';
+    }
+    if (subtotalEl) {
+        subtotalEl.textContent = formatCurrency(subtotal + deliveryFee);
+    }
+}
