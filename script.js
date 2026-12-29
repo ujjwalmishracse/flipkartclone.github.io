@@ -334,3 +334,19 @@ function setupScrollHeader() {
         navbar.classList.toggle('is-scrolled', window.scrollY > 8);
     }, { passive: true });
 }
+
+function showToast(message) {
+    const container = document.getElementById('toastContainer');
+    if (!container) return;
+
+    const toast = document.createElement('div');
+    toast.className = 'toast';
+    toast.textContent = message;
+    container.appendChild(toast);
+
+    requestAnimationFrame(() => toast.classList.add('is-visible'));
+    setTimeout(() => {
+        toast.classList.remove('is-visible');
+        setTimeout(() => toast.remove(), 220);
+    }, 2600);
+}
