@@ -104,6 +104,30 @@
         </div>
     </section>
 
+    <section class="filter-toolbar" aria-label="Filter and sort products">
+        <div class="container filter-toolbar-inner">
+            <div class="filter-chips" role="group" aria-label="Category filters">
+                <button type="button" class="filter-chip is-active" data-filter="all">All Deals</button>
+                <button type="button" class="filter-chip" data-filter="electronics">Electronics</button>
+                <button type="button" class="filter-chip" data-filter="fashion">Fashion</button>
+                <button type="button" class="filter-chip" data-filter="furniture">Furniture</button>
+                <button type="button" class="filter-chip" data-filter="appliances">Appliances</button>
+                <button type="button" class="filter-chip" data-filter="auto">Auto &amp; More</button>
+                <button type="button" class="filter-chip" data-filter="home">Home</button>
+            </div>
+            <div class="filter-controls">
+                <span class="search-status" id="searchStatus" aria-live="polite"></span>
+                <button type="button" class="clear-search-btn" id="clearSearchBtn" hidden>Clear Search</button>
+                <label class="sort-label" for="sortSelect">Sort:</label>
+                <select id="sortSelect" class="sort-select" aria-label="Sort products">
+                    <option value="featured">Featured</option>
+                    <option value="price-asc">Price: Low to High</option>
+                    <option value="price-desc">Price: High to Low</option>
+                </select>
+            </div>
+        </div>
+    </section>
+
     <section class="deals-section" id="top-deals" data-category="electronics">
         <div class="container">
             <div class="section-header">
