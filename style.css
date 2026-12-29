@@ -697,3 +697,30 @@ a{
     text-decoration: none;
 }
    
+
+/* Product Card Actions */
+.add-to-cart-btn {
+    margin-top: auto;
+    width: 100%;
+    padding: 8px 12px;
+    background-color: var(--color-primary);
+    color: #fff;
+    border: none;
+    border-radius: var(--radius-sm);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.1s ease;
+}
+
+.add-to-cart-btn:hover {
+    background-color: var(--color-primary-dark);
+}
+
+.add-to-cart-btn:active {
+    transform: scale(0.98);
+}
+
+.price {
+    margin: 6px 0 12px;
+}
