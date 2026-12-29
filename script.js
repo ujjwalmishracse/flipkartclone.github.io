@@ -39,6 +39,8 @@ function initApp() {
     setupQuickView();
     setupCarousels();
     setupBackToTop();
+    setupImageFallbacks();
+    updateFooterYear();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -767,4 +769,22 @@ function setupBackToTop() {
     btn.addEventListener('click', () => {
         window.scrollTo({ top: 0, behavior: 'smooth' });
     });
+}
+
+function setupImageFallbacks() {
+    const fallbackSrc = 'flipkart-logo.png';
+    document.querySelectorAll('img').forEach((img) => {
+        img.addEventListener('error', () => {
+            if (img.dataset.fallbackApplied) return;
+            img.dataset.fallbackApplied = 'true';
+            img.src = fallbackSrc;
+        });
+    });
+}
+
+function updateFooterYear() {
+    const yearEl = document.getElementById('currentYear');
+    if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+    }
 }
