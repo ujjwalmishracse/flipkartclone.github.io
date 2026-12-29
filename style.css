@@ -839,3 +839,46 @@ a{
     border: none;
     cursor: pointer;
 }
+
+/* Search Suggestions Dropdown */
+.search-suggestions {
+    position: absolute;
+    top: calc(100% + 4px);
+    left: 0;
+    right: 0;
+    background-color: var(--color-surface);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    box-shadow: var(--shadow-md);
+    z-index: 1500;
+    max-height: 260px;
+    overflow-y: auto;
+}
+
+.search-suggestion-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 9px 14px;
+    font-size: 13px;
+    color: var(--color-text);
+    cursor: pointer;
+    border-bottom: 1px solid #f4f4f4;
+}
+
+.search-suggestion-item:last-child {
+    border-bottom: none;
+}
+
+.search-suggestion-item:hover,
+.search-suggestion-item:focus {
+    background-color: var(--color-search-bg);
+    color: var(--color-primary);
+    outline: none;
+}
+
+.search-suggestion-price {
+    font-weight: 600;
+    color: var(--color-muted);
+    font-size: 12px;
+}

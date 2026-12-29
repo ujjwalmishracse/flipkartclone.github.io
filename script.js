@@ -23,6 +23,7 @@ function initApp() {
     });
     setupSearch();
     setupSearchControls();
+    setupSearchSuggestions();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -129,4 +130,77 @@ function setupSearchControls() {
             }
         });
     }
+}
+
+function renderSearchSuggestions(query) {
+    const box = document.getElementById('searchSuggestions');
+    const searchInput = document.getElementById('searchInput');
+    if (!box || !searchInput) return;
+
+    const trimmed = query.trim().toLowerCase();
+    if (trimmed.length < 2) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+    }
+
+    const matches = [];
+    document.querySelectorAll('.product-card').forEach((card) => {
+        const name = card.dataset.name || card.querySelector('h3')?.textContent || '';
+        if (name.toLowerCase().includes(trimmed)) {
+            matches.push({ name, price: Number(card.dataset.price) || 0 });
+        }
+    });
+
+    if (matches.length === 0) {
+        box.hidden = true;
+        box.innerHTML = '';
+        return;
+    }
+
+    box.innerHTML = '';
+    matches.slice(0, 6).forEach((item) => {
+        const option = document.createElement('div');
+        option.className = 'search-suggestion-item';
+        option.setAttribute('role', 'option');
+        option.tabIndex = 0;
+
+        const nameSpan = document.createElement('span');
+        nameSpan.textContent = item.name;
+        const priceSpan = document.createElement('span');
+        priceSpan.className = 'search-suggestion-price';
+        priceSpan.textContent = formatCurrency(item.price);
+
+        option.appendChild(nameSpan);
+        option.appendChild(priceSpan);
+
+        const choose = () => {
+            searchInput.value = item.name;
+            state.searchQuery = item.name;
+            box.hidden = true;
+            applyFilters();
+        };
+        option.addEventListener('click', choose);
+        option.addEventListener('keydown', (e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+                e.preventDefault();
+                choose();
+            }
+        });
+        box.appendChild(option);
+    });
+    box.hidden = false;
+}
+
+function setupSearchSuggestions() {
+    const searchInput = document.getElementById('searchInput');
+    const box = document.getElementById('searchSuggestions');
+    if (!searchInput || !box) return;
+
+    searchInput.addEventListener('input', (e) => renderSearchSuggestions(e.target.value));
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.search-bar')) {
+            box.hidden = true;
+        }
+    });
 }
