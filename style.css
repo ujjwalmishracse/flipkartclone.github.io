@@ -477,21 +477,23 @@ body {
     font-weight: 600;
     color: #000;
 }
-/* Dots link Sectio Hai */
+/* Overflow menu link */
 .dots-link {
     position: relative;
     font-size: 22px;
-    color: #212121;
+    color: var(--color-text);
     text-decoration: none;
     padding: 6px 10px;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    background: transparent;
+    border: none;
 }
-/* Dots link Hai */
-.dots-link {
-    position: relative;
-    font-size: 22px;
-    color: #212121;
-    text-decoration: none;
-    padding: 6px 10px;
+
+.dots-link:hover {
+    background-color: var(--color-search-bg);
 }
 
 /* Dropdown box Hai */
