@@ -1368,3 +1368,33 @@ a{
     background-color: var(--color-primary-dark);
     transform: translateY(-2px);
 }
+
+/* Banner Promo Strip */
+.banner-slide {
+    position: relative;
+    overflow: hidden;
+    border-radius: var(--radius-sm);
+    box-shadow: var(--shadow-sm);
+}
+
+.banner-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    padding: 8px 16px;
+    background-color: #2874f0;
+    color: #fff;
+    font-size: 13px;
+    flex-wrap: wrap;
+}
+
+.banner-cta {
+    color: var(--color-accent);
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.banner-cta:hover {
+    text-decoration: underline;
+}
