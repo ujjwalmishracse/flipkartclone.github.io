@@ -1398,3 +1398,20 @@ a{
 .banner-cta:hover {
     text-decoration: underline;
 }
+
+/* Tablet Responsive Layout */
+@media (max-width: 1024px) {
+    .container,
+    .nav-container {
+        padding: 0 16px;
+    }
+
+    .deals-section .product-card {
+        flex: 0 0 calc(100% / 3.5 - 12px);
+        max-width: calc(100% / 3.5 - 12px);
+    }
+
+    .nav-links {
+        gap: 12px;
+    }
+}
