@@ -724,3 +724,92 @@ a{
 .price {
     margin: 6px 0 12px;
 }
+
+/* Filter & Sort Toolbar */
+.filter-toolbar {
+    background-color: var(--color-surface);
+    margin: 10px 0;
+    padding: 12px 0;
+    box-shadow: var(--shadow-sm);
+}
+
+.filter-toolbar-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.filter-chips {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    padding: 6px 14px;
+    font-size: 13px;
+    font-weight: 500;
+    border-radius: 999px;
+    border: 1px solid var(--color-border);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.filter-chip:hover {
+    border-color: var(--color-primary);
+    color: var(--color-primary);
+}
+
+.filter-chip.is-active {
+    background-color: var(--color-primary);
+    border-color: var(--color-primary);
+    color: #fff;
+}
+
+.filter-controls {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.search-status {
+    font-size: 13px;
+    color: var(--color-muted);
+    font-weight: 500;
+}
+
+.clear-search-btn {
+    padding: 5px 10px;
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--color-primary);
+    background-color: var(--color-search-bg);
+    border: 1px solid #bfd6ff;
+    border-radius: var(--radius-sm);
+    cursor: pointer;
+}
+
+.clear-search-btn:hover {
+    background-color: #dce9ff;
+}
+
+.sort-label {
+    font-size: 13px;
+    color: var(--color-muted);
+}
+
+.sort-select {
+    padding: 6px 10px;
+    font-size: 13px;
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-sm);
+    background-color: var(--color-surface);
+    color: var(--color-text);
+    cursor: pointer;
+}
