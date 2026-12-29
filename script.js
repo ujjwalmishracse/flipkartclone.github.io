@@ -34,6 +34,7 @@ function initApp() {
     renderCart();
     setupAddToCartButtons();
     setupCartDrawer();
+    setupCartFooterActions();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -558,4 +559,27 @@ function setupCartDrawer() {
     document.addEventListener('keydown', (e) => {
         if (e.key === 'Escape') closeCartDrawer();
     });
+}
+
+function setupCartFooterActions() {
+    const clearBtn = document.getElementById('clearCartBtn');
+    const checkoutBtn = document.getElementById('checkoutBtn');
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', () => {
+            if (state.cart.length === 0) return;
+            state.cart = [];
+            saveCart();
+            renderCart();
+            showToast('Cart cleared');
+        });
+    }
+
+    if (checkoutBtn) {
+        checkoutBtn.addEventListener('click', () => {
+            const totalQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+            const subtotal = state.cart.reduce((sum, item) => sum + item.price * item.qty, 0);
+            showToast(`Demo checkout ready: ${totalQty} item(s), ${formatCurrency(subtotal)}.`);
+        });
+    }
 }
