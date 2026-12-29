@@ -38,6 +38,7 @@ function initApp() {
     setupWishlistButtons();
     setupQuickView();
     setupCarousels();
+    setupBackToTop();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -752,5 +753,18 @@ function setupCarousels() {
         wrapper.appendChild(prevBtn);
         wrapper.appendChild(nextBtn);
         requestAnimationFrame(updateButtons);
+    });
+}
+
+function setupBackToTop() {
+    const btn = document.getElementById('backToTopBtn');
+    if (!btn) return;
+
+    window.addEventListener('scroll', () => {
+        btn.hidden = window.scrollY < 400;
+    }, { passive: true });
+
+    btn.addEventListener('click', () => {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
     });
 }
