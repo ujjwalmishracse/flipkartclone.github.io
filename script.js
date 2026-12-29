@@ -25,6 +25,7 @@ function initApp() {
     setupSearchControls();
     setupSearchSuggestions();
     setupCategoryStrip();
+    setupFilterChips();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -236,6 +237,14 @@ function setupCategoryStrip() {
                 e.preventDefault();
                 activate();
             }
+        });
+    });
+}
+
+function setupFilterChips() {
+    document.querySelectorAll('.filter-chip[data-filter]').forEach((chip) => {
+        chip.addEventListener('click', () => {
+            setCategoryFilter(chip.dataset.filter);
         });
     });
 }
