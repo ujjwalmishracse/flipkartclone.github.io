@@ -27,6 +27,7 @@ function initApp() {
     setupCategoryStrip();
     setupFilterChips();
     setupSortSelect();
+    setupDotsMenu();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -275,5 +276,30 @@ function setupSortSelect() {
     select.addEventListener('change', (e) => {
         state.sortOrder = e.target.value;
         applySort();
+    });
+}
+
+function setupDotsMenu() {
+    const btn = document.getElementById('dotsMenuBtn');
+    const menu = document.getElementById('dotsDropdown');
+    if (!btn || !menu) return;
+
+    const closeMenu = () => {
+        menu.classList.remove('is-open');
+        btn.setAttribute('aria-expanded', 'false');
+    };
+
+    btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const isOpen = menu.classList.toggle('is-open');
+        btn.setAttribute('aria-expanded', String(isOpen));
+    });
+
+    document.addEventListener('click', (e) => {
+        if (!e.target.closest('.dots-menu-wrapper')) closeMenu();
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') closeMenu();
     });
 }

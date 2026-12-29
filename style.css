@@ -560,36 +560,44 @@ body {
     background-color: var(--color-search-bg);
 }
 
-/* Dropdown box Hai */
-.dots-dropdown {
-    position: absolute;
-    top: 36px;
-    right: 0;
-    background-color: #fff;
-    min-width: 210px;
-    box-shadow: 0 4px 12px rgba(0,0,0,0.15);
-    border-radius: 4px;
-    display: none;
-    z-index: 2000;
+.dots-menu-wrapper {
+    position: relative;
 }
 
-/* Dropdown items  Hai */
-.dots-dropdown span {
+.dots-dropdown {
+    position: absolute;
+    top: calc(100% + 6px);
+    right: 0;
+    background-color: var(--color-surface);
+    min-width: 220px;
+    box-shadow: var(--shadow-md);
+    border: 1px solid var(--color-border);
+    border-radius: var(--radius-md);
+    display: none;
+    z-index: 2000;
+    overflow: hidden;
+}
+
+.dots-dropdown.is-open {
     display: block;
-    padding: 10px 15px;
-    font-size: 14px;
-    color: #212121;
+}
+
+.dropdown-item {
+    display: block;
+    width: 100%;
+    text-align: left;
+    background: transparent;
+    border: none;
+    padding: 11px 16px;
+    font-size: 13px;
+    color: var(--color-text);
     cursor: pointer;
     white-space: nowrap;
 }
 
-.dots-dropdown span:hover {
-    background-color: #f1f3f6;
-}
-
-/* SHOW dropdown on hover Hai */
-.dots-link:hover .dots-dropdown {
-    display: block;
+.dropdown-item:hover {
+    background-color: var(--color-search-bg);
+    color: var(--color-primary);
 }
 /* horizontal */
 
