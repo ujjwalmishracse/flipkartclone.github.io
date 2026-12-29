@@ -26,6 +26,7 @@ function initApp() {
     setupSearchSuggestions();
     setupCategoryStrip();
     setupFilterChips();
+    setupSortSelect();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -246,5 +247,33 @@ function setupFilterChips() {
         chip.addEventListener('click', () => {
             setCategoryFilter(chip.dataset.filter);
         });
+    });
+}
+
+function applySort() {
+    const order = state.sortOrder;
+    document.querySelectorAll('.deals-section').forEach((section) => {
+        const grid = section.querySelector('.products-grid');
+        if (!grid) return;
+
+        const baseOrder = originalCardOrder.get(section.id) || [];
+        const sorted = [...baseOrder];
+
+        if (order === 'price-asc') {
+            sorted.sort((a, b) => (Number(a.dataset.price) || 0) - (Number(b.dataset.price) || 0));
+        } else if (order === 'price-desc') {
+            sorted.sort((a, b) => (Number(b.dataset.price) || 0) - (Number(a.dataset.price) || 0));
+        }
+
+        sorted.forEach((card) => grid.appendChild(card));
+    });
+}
+
+function setupSortSelect() {
+    const select = document.getElementById('sortSelect');
+    if (!select) return;
+    select.addEventListener('change', (e) => {
+        state.sortOrder = e.target.value;
+        applySort();
     });
 }
