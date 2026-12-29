@@ -22,6 +22,7 @@ function initApp() {
         originalCardOrder.set(section.id, cards);
     });
     setupSearch();
+    setupSearchControls();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -81,4 +82,47 @@ function setupSearch() {
         state.searchQuery = event.target.value;
         applyFilters();
     });
+}
+
+function resetFilters() {
+    state.searchQuery = '';
+    state.activeCategory = 'all';
+    const searchInput = document.getElementById('searchInput');
+    if (searchInput) searchInput.value = '';
+    syncFilterUI();
+    applyFilters();
+}
+
+function setupSearchControls() {
+    const form = document.getElementById('searchForm');
+    const searchInput = document.getElementById('searchInput');
+    const clearBtn = document.getElementById('clearSearchBtn');
+
+    if (form) {
+        form.addEventListener('submit', (event) => {
+            event.preventDefault();
+            if (searchInput) {
+                state.searchQuery = searchInput.value;
+            }
+            applyFilters();
+            const firstVisible = document.querySelector('.deals-section:not([style*="display: none"])');
+            if (firstVisible) {
+                firstVisible.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }
+        });
+    }
+
+    if (clearBtn) {
+        clearBtn.addEventListener('click', resetFilters);
+    }
+
+    if (searchInput) {
+        searchInput.addEventListener('keydown', (event) => {
+            if (event.key === 'Escape' && searchInput.value) {
+                state.searchQuery = '';
+                searchInput.value = '';
+                applyFilters();
+            }
+        });
+    }
 }
