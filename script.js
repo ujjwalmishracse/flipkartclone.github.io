@@ -35,6 +35,7 @@ function initApp() {
     setupAddToCartButtons();
     setupCartDrawer();
     setupCartFooterActions();
+    setupWishlistButtons();
 }
 
 document.addEventListener('DOMContentLoaded', initApp);
@@ -582,4 +583,63 @@ function setupCartFooterActions() {
             showToast(`Demo checkout ready: ${totalQty} item(s), ${formatCurrency(subtotal)}.`);
         });
     }
+}
+
+const WISHLIST_STORAGE_KEY = 'flipkart_clone_wishlist_v1';
+
+function loadWishlist() {
+    try {
+        const raw = localStorage.getItem(WISHLIST_STORAGE_KEY);
+        const parsed = raw ? JSON.parse(raw) : [];
+        state.wishlist = Array.isArray(parsed) ? parsed : [];
+    } catch {
+        state.wishlist = [];
+    }
+}
+
+function saveWishlist() {
+    try {
+        localStorage.setItem(WISHLIST_STORAGE_KEY, JSON.stringify(state.wishlist));
+    } catch {
+        // Ignore storage errors
+    }
+}
+
+function setupWishlistButtons() {
+    loadWishlist();
+    document.querySelectorAll('.product-card').forEach((card) => {
+        if (card.querySelector('.wishlist-btn')) return;
+        const product = extractProductFromCard(card);
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'wishlist-btn';
+        const isSaved = state.wishlist.includes(product.id);
+        btn.classList.toggle('is-active', isSaved);
+        btn.setAttribute('aria-label', isSaved ? `Remove ${product.name} from wishlist` : `Add ${product.name} to wishlist`);
+        btn.setAttribute('aria-pressed', String(isSaved));
+        btn.textContent = isSaved ? '♥' : '♡';
+
+        btn.addEventListener('click', (event) => {
+            event.stopPropagation();
+            const idx = state.wishlist.indexOf(product.id);
+            if (idx === -1) {
+                state.wishlist.push(product.id);
+                btn.classList.add('is-active');
+                btn.textContent = '♥';
+                btn.setAttribute('aria-pressed', 'true');
+                btn.setAttribute('aria-label', `Remove ${product.name} from wishlist`);
+                showToast(`Saved "${product.name}" to wishlist`);
+            } else {
+                state.wishlist.splice(idx, 1);
+                btn.classList.remove('is-active');
+                btn.textContent = '♡';
+                btn.setAttribute('aria-pressed', 'false');
+                btn.setAttribute('aria-label', `Add ${product.name} to wishlist`);
+                showToast(`Removed "${product.name}" from wishlist`);
+            }
+            saveWishlist();
+        });
+
+        card.appendChild(btn);
+    });
 }
